@@ -75,14 +75,19 @@ main{padding:7px 12px max(18px,env(safe-area-inset-bottom))}
 .slot-name{font-weight:600;font-size:16px;color:#0d1526;margin-bottom:10px}
 .slot-name span{color:#71727f;font-weight:450;font-size:14px}
 .batch + .batch{margin-top:10px}
-.batch-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.batch-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:5px}
 .batch-number,.expiry{display:inline-block;border-radius:6px;padding:1px 6px;font-size:12px;line-height:20px}
 .batch-number{background:#c7e2ff;color:#0d1526}
+.batch-expire-date{color:#52627a;font-size:12px;white-space:nowrap}
 .expiry{background:#fff0ea;color:#9e3609}
 .shelf-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
 .shelf-table td{width:50%;padding:6px 8px;background:#fff;border:1px solid #dcdfe6;font-size:13px;vertical-align:middle}
 .shelf-table td:last-child{text-align:center}
 .shelf-table .stock-line{display:block;color:#52627a;font-size:12px}
+.shelf-table .recommended-slot td{background:#fff2e6;border-color:#ffc794}
+.shelf-table .recommended-slot td:first-child{border-left:3px solid var(--accent)}
+.recommended-label{display:block;width:max-content;margin-bottom:3px;padding:1px 6px;border-radius:4px;background:#ffddba;color:#843900;font-size:11px;font-weight:650}
+.recommended-slot strong{color:#843900}
 .shelf-empty{color:#71727f;font-size:13px;padding:7px 0}
 .stock-start{color:#71727f;text-align:center;padding:91px 12px;font-size:13px}
 .dialog{position:fixed;inset:auto 0 0;width:min(100%,var(--phone));max-width:none;max-height:min(78dvh,620px);color:#182539;margin:0 auto;padding:0;border:0;border-radius:17px 17px 0 0;box-shadow:0 -8px 40px #17283f28}
@@ -131,20 +136,22 @@ const covers = {
 }
 const catalog = [
   {id:'SPU21001',cover:'b',name:'布洛芬缓释胶囊',spec:'0.3g × 20 粒',unit:'盒',price:22.80,sales:309,approval:'国药准字H00002101',barcode:'6900000021019',
-    batches:[{number:'260917A',stock:[['A-02-03',16,4],['C-01-02',7,0]]},{number:'260618B',tag:'近效期',stock:[['A-02-03',6,1]]}]},
+    recommendedSlot:{batch:'260618B',code:'A-02-03'},
+    batches:[{number:'260917A',expireDate:'2028-09-16',stock:[['A-02-03',16,4],['C-01-02',7,0]]},{number:'260618B',expireDate:'2027-01-17',tag:'近效期',stock:[['A-02-03',6,1]]}]},
   {id:'SPU21002',cover:'b',name:'维生素C片',spec:'0.1g × 100 片',unit:'瓶',price:12.90,sales:214,approval:'国药准字H00002102',barcode:'6900000021026',
-    batches:[{number:'261011A',stock:[['A-02-03',16,2],['A-03-01',22,0]]}]},
+    recommendedSlot:{batch:'261011A',code:'A-03-01'},
+    batches:[{number:'261011A',expireDate:'2028-10-10',stock:[['A-02-03',16,2],['A-03-01',22,0]]}]},
   {id:'SPU21003',cover:'a',name:'创可贴',spec:'70mm × 18mm × 20 片',unit:'盒',price:8.60,sales:172,barcode:'6900000021033',
-    batches:[{number:'260935C',stock:[['B-01-02',19,0]]}]},
+    batches:[{number:'260935C',expireDate:'2028-08-31',stock:[['B-01-02',19,0]]}]},
   {id:'SPU21004',cover:'a',name:'生理性海水鼻腔喷雾',spec:'50mL',unit:'盒',price:39.90,sales:133,barcode:'6900000021040',
-    batches:[{number:'261109A',stock:[['D-01-01',4,0],['D-01-02',6,2]]}]},
+    batches:[{number:'261109A',expireDate:'2028-11-08',stock:[['D-01-01',4,0],['D-01-02',6,2]]}]},
   {id:'SPU21005',cover:'a',name:'口服补液盐散',spec:'5.125g × 6 袋',unit:'盒',price:18.50,sales:107,approval:'国药准字H00002105',barcode:'6900000021057',
-    batches:[{number:'261026B',stock:[['A-05-02',3,3]]}]},
+    batches:[{number:'261026B',expireDate:'2028-10-25',stock:[['A-05-02',3,3]]}]},
   {id:'SPU21006',cover:'b',name:'碘伏消毒液',spec:'60mL',unit:'瓶',price:null,sales:93,barcode:'6900000021064',
     batches:[{number:'260922A',stock:[['B-03-01',13,1]]}]}
 ].map(item => {
-  const batches = item.batches.map(({number,tag,stock}) => ({
-    number,tag,rows:stock.map(([code,total,occupied]) => ({code,total,occupied,available:total-occupied,condition:'常温'}))
+  const batches = item.batches.map(({number,expireDate,tag,stock}) => ({
+    number,expireDate,tag,rows:stock.map(([code,total,occupied]) => ({code,total,occupied,available:total-occupied,condition:'常温'}))
   }))
   const stock = batches.flatMap(batch => batch.rows).reduce((sum,row) => sum+row.available,0)
   return {...item,batches,stock}
@@ -199,21 +206,35 @@ function card(item,single) {
     (pinned?'取消置顶':'置顶首页')+'</button><button type="button" class="primary" data-action="pickup" data-id="'+item.id+'">去取货</button></div></article>'
 }
 
-function batchTable(item,batch,onlyAvailable) {
-  const rows = onlyAvailable ? batch.rows.filter(row => row.available>0) : batch.rows
-  if (!rows.length) return ''
+function batchTable(batch,rows,showPickupDetails,recommended) {
   return '<div class="batch"><div class="batch-head"><span class="batch-number">批号: '+batch.number+'</span>'+
+    (showPickupDetails?'<span class="batch-expire-date">效期 '+(batch.expireDate||'—')+'</span>':'')+
     (batch.tag?'<span class="expiry">'+batch.tag+'</span>':'')+'</div>'+
     '<table class="shelf-table" aria-label="批号 '+batch.number+' 的货位库存"><tbody>'+
-    rows.map(row => '<tr><td>'+row.code+' / '+row.condition+'</td><td>总库存： '+row.total+
-      '<span class="stock-line">'+row.available+'（可销）+'+row.occupied+'（占用）</span></td></tr>').join('')+
+    rows.map(row => {
+      const isRecommended = row === recommended
+      const slot = isRecommended ? '<span class="recommended-label">推荐货位</span><strong>'+row.code+'</strong>' : row.code
+      return (isRecommended?'<tr class="recommended-slot">':'<tr>')+'<td>'+slot+' / '+row.condition+'</td><td>总库存： '+row.total+
+        '<span class="stock-line">'+row.available+'（可销）+'+row.occupied+'（占用）</span></td></tr>'
+    }).join('')+
     '</tbody></table></div>'
 }
 
-function shelfCard(item,onlyAvailable=false) {
-  const batches = item.batches.map(batch => batchTable(item,batch,onlyAvailable)).join('')
+function shelfCard(item,showPickupDetails=false) {
+  const batches = item.batches.map(batch => {
+    const rows = showPickupDetails ? batch.rows.filter(row => row.available>0) : batch.rows
+    const recommended = showPickupDetails && batch.number === item.recommendedSlot?.batch
+      ? rows.find(row => row.code === item.recommendedSlot.code)
+      : undefined
+    return {batch,rows,recommended}
+  }).filter(entry => entry.rows.length)
+  batches.sort((a,b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)))
+  const tables = batches.map(({batch,rows,recommended}) => {
+    const ordered = recommended ? [recommended,...rows.filter(row => row !== recommended)] : rows
+    return batchTable(batch,ordered,showPickupDetails,recommended)
+  }).join('')
   return '<article class="slot-card"><h3 class="slot-name">'+item.name+' <span>('+item.spec+')</span></h3>'+
-    (batches || '<p class="shelf-empty">暂无可取货位</p>')+'</article>'
+    (tables || '<p class="shelf-empty">暂无可取货位</p>')+'</article>'
 }
 
 function render() {
