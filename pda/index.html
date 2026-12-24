@@ -18,7 +18,6 @@ button:active{background:#fff2e6}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button.primary:active{background:#ea7417}
-button.primary:disabled{background:#f0f1f4;border-color:#f0f1f4;color:#626d7d;cursor:default}
 [hidden]{display:none!important}
 header{position:sticky;top:0;z-index:2;background:#f5f5f5;padding-top:env(safe-area-inset-top)}
 h1,h2,h3,p{margin:0}
@@ -57,7 +56,6 @@ main{padding:7px 12px max(18px,env(safe-area-inset-bottom))}
 .price{font-size:20px;font-weight:760;font-variant-numeric:tabular-nums;color:#ff0a00;white-space:nowrap;letter-spacing:-.4px}
 .price.missing{font-size:13px;letter-spacing:0;color:#617087;font-weight:550}
 .stock{white-space:nowrap;color:#475e7c;font-size:12px;font-weight:500}
-.stock.zero{color:#815719}
 .card-actions{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 8px 10px;margin-top:auto}
 .card-actions button{font-size:12px;min-height:29px;padding:4px 6px}
 .pin{color:var(--accent);border:0;background:transparent;min-width:64px}
@@ -71,36 +69,32 @@ main{padding:7px 12px max(18px,env(safe-area-inset-bottom))}
 .inline-data{display:flex;gap:4px 12px;padding:2px 14px;flex-wrap:wrap;color:#475e7c;font-size:12px}
 .inline-data span{color:#263c5a;white-space:nowrap}
 .empty{background:#fff;border:1px solid var(--line);border-radius:10px;padding:46px 12px;text-align:center;color:#526583}
-.slot-list{display:grid;gap:11px}
-.slot-card{background:#f9f9f9;border:1px solid #e8ebef;border-radius:8px;padding:10px;box-shadow:0 1px 2px #1728410a}
-.slot-name{font-weight:600;font-size:16px;color:#0d1526;margin-bottom:10px}
-.slot-name span{color:#71727f;font-weight:450;font-size:14px}
-.pickup-sku{padding-top:9px;border-top:1px solid #e0e4eb}
-.pickup-sku + .pickup-sku{margin-top:13px}
-.sku-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px;font-size:13px;font-weight:650}
-.sku-head span{color:#52627a;font-size:12px;font-weight:400;white-space:nowrap}
+.slot-list{display:grid;gap:12px;margin-inline:-4px}
+.slot-card{background:#f9f9f9;border-radius:8px;padding:8px 6px 10px 10px;box-shadow:0 1px 3px #17284129,0 0 1px #17284126;min-width:0}
+.slot-name{font-weight:500;font-size:16px;line-height:24px;color:#0d1526;margin-bottom:12px;overflow-wrap:anywhere}
+.slot-name span{color:#71727f;font-size:14px}
 .batch + .batch{margin-top:10px}
 .batch-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:5px}
-.batch-number,.expiry{display:inline-block;border-radius:6px;padding:1px 6px;font-size:12px;line-height:20px}
+.batch-number,.expiry{display:inline-block;border-radius:8px;padding:1px 5px;font-size:12px;line-height:16px}
 .batch-number{background:#c7e2ff;color:#0d1526}
 .batch-expire-date{color:#52627a;font-size:12px;white-space:nowrap}
 .expiry{background:#fff0ea;color:#9e3609}
 .shelf-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
-.shelf-table td{width:50%;padding:6px 8px;background:#fff;border:1px solid #dcdfe6;font-size:13px;vertical-align:middle}
+.shelf-table td{width:50%;padding:3px 7px;background:#fff;border:1px solid #dcdfe6;font-size:13px;line-height:18px;vertical-align:middle;overflow-wrap:anywhere;color:#0d1526}
 .shelf-table td:last-child{text-align:center}
-.shelf-table .stock-line{display:block;color:#52627a;font-size:12px}
+.shelf-table .stock-line{display:block}
 .shelf-table .recommended-slot td{background:#fff2e6;border-color:#ffc794}
 .shelf-table .recommended-slot td:first-child{border-left:3px solid var(--accent)}
 .recommended-label{display:block;width:max-content;margin-bottom:3px;padding:1px 6px;border-radius:4px;background:#ffddba;color:#843900;font-size:11px;font-weight:650}
 .recommended-slot strong{color:#843900}
-.shelf-empty{color:#71727f;font-size:13px;padding:7px 0}
+.shelf-table .recommended-slot td{padding-block:6px}
 .stock-start{color:#71727f;text-align:center;padding:91px 12px;font-size:13px}
 .dialog{position:fixed;inset:auto 0 0;width:min(100%,var(--phone));max-width:none;max-height:min(78dvh,620px);color:#182539;margin:0 auto;padding:0;border:0;border-radius:17px 17px 0 0;box-shadow:0 -8px 40px #17283f28}
 dialog::backdrop{background:#16253d72}
 .dialog-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:6px 12px 5px 16px;border-bottom:1px solid var(--line)}
 .dialog-head h2{font-size:18px}
 .close{width:44px;height:44px;padding:0;font-size:23px;color:#516078;border:0;background:transparent}
-.dialog-body{padding:13px 16px max(19px,env(safe-area-inset-bottom));max-height:min(62dvh,500px);overflow:auto}
+.dialog-body{padding:12px 12px max(19px,env(safe-area-inset-bottom));max-height:min(62dvh,500px);overflow:auto}
 #toast{z-index:4;position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:8px;background:#23354d;color:white;padding:8px 13px;white-space:nowrap}
 @media(max-width:350px){
 #search{padding-inline:10px}
@@ -141,43 +135,44 @@ const covers = {
 }
 const catalog = [
   {id:'SPU21001',cover:'b',name:'布洛芬缓释胶囊',spec:'0.3g × 20 粒',unit:'盒',price:22.80,sales:309,approval:'国药准字H00002101',skus:[
-    {goodsId:2100101,barcode:'6900000021019',batches:[
-      {id:401,number:'260917A',expireDate:'2028-09-16',stock:[['A-02-03',16,4],['C-01-02',7,0]]}]},
-    {goodsId:2100102,barcode:'6900000121016',batches:[
-      {id:402,number:'260618B',expireDate:'2027-01-17',tag:'近效期',stock:[['A-02-03',6,1]]}]}
+    {goodsId:2100101,goodsName:'布洛芬缓释胶囊',spec:'0.3g*10粒*2板',barcode:'6900000021019',batches:[
+      {id:401,number:'260917A',expireDate:'2028-09-16',stock:[['A-02-03',16,4,'常温；阴凉'],['C-01-02',7,0]]}]},
+    {goodsId:2100102,goodsName:'芬必得 布洛芬缓释胶囊',spec:'0.3g*20粒',barcode:'6900000121016',batches:[
+      {id:402,number:'260618B',expireDate:'2027-01-17',tag:'近效期',stock:[['A-02-03',6,1,'常温；阴凉']]}]}
   ]},
   {id:'SPU21002',cover:'b',name:'维生素C片',spec:'0.1g × 100 片',unit:'瓶',price:12.90,sales:214,approval:'国药准字H00002102',skus:[
-    {goodsId:2100201,barcode:'6900000021026',batches:[
-      {id:403,number:'261011A',expireDate:'2028-10-10',stock:[['A-02-03',16,2],['A-03-01',22,0]]}]}
+    {goodsId:2100201,goodsName:'维生素C片',spec:'0.1g*100片',barcode:'6900000021026',batches:[
+      {id:403,number:'261011A',expireDate:'2028-10-10',stock:[['A-02-03',16,2,'常温；阴凉'],['A-03-01',22,0]]}]}
   ]},
   {id:'SPU21003',cover:'a',name:'创可贴',spec:'70mm × 18mm × 20 片',unit:'盒',price:8.60,sales:172,skus:[
-    {goodsId:2100301,barcode:'6900000021033',batches:[
+    {goodsId:2100301,goodsName:'创可贴',spec:'70mm*18mm*20片',barcode:'6900000021033',batches:[
       {id:404,number:'260935C',expireDate:'2028-08-31',stock:[['B-01-02',19,0]]}]}
   ]},
   {id:'SPU21004',cover:'a',name:'生理性海水鼻腔喷雾',spec:'50mL',unit:'盒',price:39.90,sales:133,skus:[
-    {goodsId:2100401,barcode:'6900000021040',batches:[
-      {id:405,number:'261109A',expireDate:'2028-11-08',stock:[['D-01-01',4,0]]}]},
-    {goodsId:2100402,barcode:'6900000121047',batches:[
+    {goodsId:2100401,goodsName:'生理性海水鼻腔喷雾',spec:'50ml/瓶',barcode:'6900000021040',batches:[
+      {id:405,number:'261109A',expireDate:'2028-11-08',stock:[['D-01-01',4,0,'常温；阴凉']]}]},
+    {goodsId:2100402,goodsName:'生理性海水鼻腔喷雾器',spec:'50ml*1瓶',barcode:'6900000121047',batches:[
       {id:406,number:'261108B',expireDate:'2028-11-07',stock:[['D-01-02',6,2]]}]}
   ]},
   {id:'SPU21005',cover:'a',name:'口服补液盐散',spec:'5.125g × 6 袋',unit:'盒',price:18.50,sales:107,approval:'国药准字H00002105',skus:[
-    {goodsId:2100501,barcode:'6900000021057',batches:[
+    {goodsId:2100501,goodsName:'口服补液盐散',spec:'5.125g*6袋',barcode:'6900000021057',batches:[
       {id:407,number:'261026B',expireDate:'2028-10-25',stock:[['A-05-02',3,3]]}]}
   ]},
   {id:'SPU21006',cover:'b',name:'碘伏消毒液',spec:'60mL',unit:'瓶',price:null,sales:93,skus:[
-    {goodsId:2100601,barcode:'6900000021064',batches:[{id:408,number:'260922A',stock:[['B-03-01',13,1]]}]}
+    {goodsId:2100601,goodsName:'碘伏消毒液',spec:'60ml/瓶',barcode:'6900000021064',batches:[{id:408,number:'260922A',stock:[['B-03-01',13,1]]}]}
   ]}
-].map(item => {
-  const skus = item.skus.map(sku => ({
-    ...sku,batches:sku.batches.map(({stock,...batch}) => ({
-      ...batch,rows:stock.map(([code,total,occupied]) => ({code,total,occupied,available:total-occupied,condition:'常温'}))
+].map(item => ({
+  ...item,
+  skus: item.skus.map(sku => ({
+    ...sku,
+    batches: sku.batches.map(({stock,...batch}) => ({
+      ...batch,
+      rows: stock.map(([code,total,occupied,condition='常温']) => ({
+        code,total,occupied,condition,available:Math.max(0,total-occupied)
+      }))
     }))
   }))
-  const batches = skus.flatMap(sku => sku.batches)
-  const stock = batches.flatMap(batch => batch.rows).reduce((sum,row) => sum+row.available,0)
-  return {...item,skus,batches,stock}
-})
-const byId = new Map(catalog.map(item => [item.id,item]))
+}))
 const undated = '9999-12-31'
 // Demo snapshot for a staffed warehouse store. Its rows represent active stock in the qualified area.
 const stockDate = '2026-12-23'
@@ -188,14 +183,43 @@ const state = {
 let timer
 let searchTimer
 
+function stockResults() {
+  const term = state.term.toLowerCase()
+  if (!term) return []
+  const results = []
+  for (const item of catalog) {
+    for (const sku of item.skus) {
+      const matches = sku.barcode === term || sku.goodsName.toLowerCase().includes(term) ||
+        item.approval?.toLowerCase().includes(term)
+      for (const batch of sku.batches) {
+        const rows = batch.rows.filter(row => row.total > 0 && (matches || row.code.toLowerCase() === term))
+        if (rows.length) results.push({...sku,batches:[{...batch,rows}]})
+      }
+    }
+  }
+  return results
+}
+
+function matchesGuide(item,term) {
+  if (!term) return true
+  const matched = item.skus.some(sku => sku.barcode === term ||
+    sku.batches.some(batch => batch.rows.some(row => row.code.toLowerCase() === term)))
+  if (state.scan || matched) return matched
+  return item.name.toLowerCase().includes(term) || item.approval?.toLowerCase().includes(term) ||
+    item.skus.some(sku => sku.barcode.includes(term))
+}
+
+function guideProduct(item) {
+  const skus = pickupGroups(item)
+  if (!skus.length) return null
+  const stock = skus.flatMap(sku => sku.batches).flatMap(batch => batch.rows)
+    .reduce((sum,row) => sum + row.available,0)
+  return {...item,skus,stock}
+}
+
 function findItems() {
   const term = state.term.toLowerCase()
-  return catalog.filter(item => {
-    if (!term) return true
-    if (item.skus.some(sku => sku.barcode===term) || item.batches.some(batch => batch.rows.some(row => row.code.toLowerCase()===term))) return true
-    if (state.scan) return false
-    return item.name.toLowerCase().includes(term) || item.approval?.toLowerCase().includes(term)
-  }).sort((a,b) => {
+  return catalog.map(guideProduct).filter(item => item && matchesGuide(item,term)).sort((a,b) => {
     const homeOrder = !term ? (state.pinned.get(b.id)??0)-(state.pinned.get(a.id)??0) : 0
     return homeOrder || b.sales-a.sales || a.id.localeCompare(b.id)
   })
@@ -215,7 +239,7 @@ function price(item) {
 }
 
 function stock(item) {
-  return item.stock ? '<span class="stock">可销 '+item.stock+'</span>' : '<span class="stock zero">无可销库存</span>'
+  return '<span class="stock">可销 '+item.stock+'</span>'
 }
 
 function pickupGroups(item) {
@@ -227,7 +251,7 @@ function pickupGroups(item) {
     const nearestExpiry = batches.find(batch => batch.expireDate && batch.expireDate>=stockDate)?.expireDate || undated
     return {...sku,batches,nearestExpiry}
   })
-  return candidates.sort((a,b) => Number(!a.batches.length)-Number(!b.batches.length) ||
+  return candidates.filter(sku => sku.batches.length).sort((a,b) =>
     a.nearestExpiry.localeCompare(b.nearestExpiry) || a.goodsId-b.goodsId)
 }
 
@@ -237,9 +261,7 @@ function card(item,single) {
   const opening = single ? summary : '<button type="button" class="card-grid" data-action="detail" data-id="'+item.id+'" aria-label="查看 '+item.name+'">'+summary+'</button>'
   const extra = single ? '<div class="inline-data"><div>69 码 '+item.skus.map(sku => '<span>'+sku.barcode+'</span>').join(' ')+'</div>'+
     (item.approval?'<div>批准文号 <span>'+item.approval+'</span></div>':'')+'</div>' : ''
-  const canPick = Boolean(pickupGroups(item)[0]?.batches.length)
-  const pickup = '<button type="button" class="primary" data-action="pickup" data-id="'+item.id+'"'+
-    (canPick?'>去取货':' disabled>暂无可取货位')+'</button>'
+  const pickup = '<button type="button" class="primary" data-action="pickup" data-id="'+item.id+'">去取货</button>'
   return '<article class="card" data-card="'+item.id+'" tabindex="-1">'+opening+
     extra+
     '<div class="card-actions"><button type="button" class="pin" aria-pressed="'+pinned+'" data-action="pin" data-id="'+item.id+'">'+
@@ -260,25 +282,21 @@ function batchTable(batch,showPickupDetails=false,recommended) {
     '</tbody></table></div>'
 }
 
-function shelfCard(item,content) {
-  return '<article class="slot-card"><h3 class="slot-name">'+item.name+' <span>('+item.spec+')</span></h3>'+
-    content+'</article>'
+function shelfCard(sku,recommended) {
+  const spec = sku.spec ? ' <span>('+sku.spec+')</span>' : ''
+  const tables = sku.batches.map(batch => batchTable(batch,Boolean(recommended),recommended)).join('')
+  return '<article class="slot-card"><h3 class="slot-name">'+sku.goodsName+spec+'</h3>'+tables+'</article>'
 }
 
-function pickupCard(item,groups) {
-  const recommended = groups[0].batches[0].rows[0]
-  const skus = groups.map(sku => {
-    const tables = sku.batches.map(batch => batchTable(batch,true,recommended)).join('')
-    return '<section class="pickup-sku"><h4 class="sku-head">SKU '+sku.goodsId+
-      ' <span>69 码 '+sku.barcode+'</span></h4>'+(tables || '<p class="shelf-empty">暂无可取货位</p>')+'</section>'
-  }).join('')
-  return shelfCard(item,skus)
+function shelfList(skus,recommended) {
+  return '<div class="slot-list">'+skus.map(sku => shelfCard(sku,recommended)).join('')+'</div>'
 }
 
 function render() {
   const inStock = state.view==='stock'
   const single = state.view==='single'
-  const items = single ? state.cardsBeforeDetail.map(id => byId.get(id)) : findItems()
+  const items = inStock ? stockResults() : findItems()
+  if (single) items.sort((a,b) => state.cardsBeforeDetail.indexOf(a.id)-state.cardsBeforeDetail.indexOf(b.id))
   $('title').textContent = inStock ? '查货位' : '导购台'
   $('switch').textContent = inStock ? '切换为导购台' : '切换为查货位'
   $('return-list').hidden = inStock || single
@@ -293,7 +311,7 @@ function render() {
   } else if (!items.length) {
     $('content').innerHTML = '<div class="empty" role="status">未找到商品</div>'
   } else if (inStock) {
-    $('content').innerHTML = '<div class="slot-list">'+items.map(item => shelfCard(item,item.batches.map(batch => batchTable(batch)).join(''))).join('')+'</div>'
+    $('content').innerHTML = shelfList(items)
   } else if (single) {
     $('content').innerHTML = '<div class="feed single">'+items.map(item => card(item,true)).join('')+'</div>'
   } else {
@@ -341,10 +359,13 @@ function toggleView() {
 }
 
 function showPickup(id) {
-  const item = byId.get(id)
-  const groups = pickupGroups(item)
-  if (!groups[0]?.batches.length) return
-  $('slot-content').innerHTML = pickupCard(item,groups)
+  const item = findItems().find(product => product.id===id)
+  if (!item) {
+    render()
+    return
+  }
+  const recommended = item.skus[0].batches[0].rows[0]
+  $('slot-content').innerHTML = shelfList(item.skus,recommended)
   $('pickup').showModal()
   $('slot-content').scrollTop = 0
 }
